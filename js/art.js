@@ -198,8 +198,124 @@
       <path d="M52 76 Q60 83 68 76" fill="none" stroke="#c94a6e" stroke-width="2.6" stroke-linecap="round"/>
     `),
     furrat: beastArt('#d9a466', '#f7e4c6', null, false),
-    baby_panther: beastArt('#f2b644', '#e08926', '#ff5978', false),
-    killer_panther: beastArt('#f5a623', '#a64d12', '#ff385c', true),
+    baby_panther: wrap(`
+      <defs>
+        <radialGradient id="bpFur" cx="42%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#ffe08a"/>
+          <stop offset="65%" stop-color="#f5b942"/>
+          <stop offset="100%" stop-color="#d98a26"/>
+        </radialGradient>
+        <radialGradient id="bpEye" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#5ce87a"/>
+          <stop offset="60%" stop-color="#1e8a4c"/>
+          <stop offset="100%" stop-color="#0d3d22"/>
+        </radialGradient>
+      </defs>
+      <!-- Playful Curled Kitty Tail -->
+      <path d="M82 94 Q108 90 105 64 Q103 50 93 52" fill="none" stroke="#5c3312" stroke-width="11" stroke-linecap="round"/>
+      <path d="M82 94 Q108 90 105 64 Q103 50 93 52" fill="none" stroke="#f5b942" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="93" cy="52" r="5" fill="#fff2cc" stroke="#5c3312" stroke-width="2"/>
+      <!-- Soft Sitting Kitten Body & Haunches -->
+      <ellipse cx="60" cy="86" rx="24" ry="20" fill="url(#bpFur)" stroke="#5c3312" stroke-width="2.6"/>
+      <!-- Warm Cream Belly -->
+      <ellipse cx="60" cy="88" rx="13" ry="13" fill="#fff3d1"/>
+      <!-- Tiny Cute Leopard Spots on Flanks -->
+      <circle cx="43" cy="84" r="2.6" fill="#c4741d" opacity="0.7"/>
+      <circle cx="77" cy="84" r="2.6" fill="#c4741d" opacity="0.7"/>
+      <circle cx="46" cy="92" r="2" fill="#c4741d" opacity="0.65"/>
+      <circle cx="74" cy="92" r="2" fill="#c4741d" opacity="0.65"/>
+      <!-- Cute Front Kitty Paws -->
+      <ellipse cx="48" cy="102" rx="8.5" ry="6" fill="#ffdf8a" stroke="#5c3312" stroke-width="2.4"/>
+      <ellipse cx="72" cy="102" rx="8.5" ry="6" fill="#ffdf8a" stroke="#5c3312" stroke-width="2.4"/>
+      <path d="M45 104 L45 100 M50 104 L50 100 M70 104 L70 100 M75 104 L75 100" stroke="#5c3312" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Rounded Kitten Ears with Pink Inner Ears -->
+      <path d="M32 45 Q24 18 42 18 Q52 19 52 34 Z" fill="url(#bpFur)" stroke="#5c3312" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M35 40 Q31 24 41 24 Q47 25 48 34 Z" fill="#ffadc2"/>
+      <path d="M88 45 Q96 18 78 18 Q68 19 68 34 Z" fill="url(#bpFur)" stroke="#5c3312" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M85 40 Q89 24 79 24 Q73 25 72 34 Z" fill="#ffadc2"/>
+      <!-- Fluffy Cheeked Kitten Head -->
+      <path d="M32 52 Q31 31 60 30 Q89 31 88 52 Q92 60 85 66 Q76 74 60 74 Q44 74 35 66 Q28 60 32 52 Z" fill="url(#bpFur)" stroke="#5c3312" stroke-width="2.6"/>
+      <!-- Cheek Fur Tufts -->
+      <path d="M31 54 L25 58 L32 61 M89 54 L95 58 L88 61" fill="#f5b942" stroke="#5c3312" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Soft Cream Muzzle -->
+      <ellipse cx="60" cy="63" rx="15" ry="9.5" fill="#fff4d6"/>
+      <!-- Cute Forehead Kitty Tabby Stripes -->
+      <path d="M60 31 L60 40 M53 32 L55 39 M67 32 L65 39" stroke="#a65a14" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Big Sparkling Anime Kitten Eyes -->
+      <ellipse cx="47" cy="52" rx="7.2" ry="8" fill="#182218"/>
+      <ellipse cx="47.2" cy="52.5" rx="6.2" ry="7" fill="url(#bpEye)"/>
+      <ellipse cx="47.5" cy="52.5" rx="2.8" ry="4.5" fill="#111a14"/>
+      <circle cx="44.5" cy="48.8" r="2.6" fill="#ffffff"/>
+      <circle cx="50" cy="55.2" r="1.3" fill="#ffffff"/>
+      <ellipse cx="73" cy="52" rx="7.2" ry="8" fill="#182218"/>
+      <ellipse cx="72.8" cy="52.5" rx="6.2" ry="7" fill="url(#bpEye)"/>
+      <ellipse cx="72.5" cy="52.5" rx="2.8" ry="4.5" fill="#111a14"/>
+      <circle cx="70" cy="48.8" r="2.6" fill="#ffffff"/>
+      <circle cx="75.2" cy="55.2" r="1.3" fill="#ffffff"/>
+      <!-- Rosy Kitten Cheeks -->
+      <ellipse cx="37" cy="60" rx="4.5" ry="2.5" fill="#ff94aa" opacity="0.65"/>
+      <ellipse cx="83" cy="60" rx="4.5" ry="2.5" fill="#ff94aa" opacity="0.65"/>
+      <!-- Delicate Cat Whiskers -->
+      <path d="M36 59 L22 57 M36 63 L23 65 M84 59 L98 57 M84 63 L97 65" stroke="#6e4018" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Cute Pink Kitty Nose & :3 Cat Mouth + Tiny Fang -->
+      <path d="M56.5 58 Q60 56 63.5 58 L60 62 Z" fill="#ff7896" stroke="#7a3242" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M51 64 Q55.5 68.5 60 63.5 Q64.5 68.5 69 64" fill="none" stroke="#5c3312" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="64,65 66,69.5 68,65" fill="#ffffff" stroke="#5c3312" stroke-width="1"/>
+      <!-- Bianca's Iconic Red/Pink Ribbon Tied in a Cute Bow! -->
+      <path d="M40 72 Q60 80 80 72 L78 78 Q60 85 42 78 Z" fill="#ff476c" stroke="#78142b" stroke-width="2"/>
+      <!-- Ribbon Bow Loops & Tails -->
+      <path d="M60 77 L48 72 Q44 78 49 83 Z" fill="#ff5c7f" stroke="#78142b" stroke-width="1.8"/>
+      <path d="M60 77 L72 72 Q76 78 71 83 Z" fill="#ff5c7f" stroke="#78142b" stroke-width="1.8"/>
+      <path d="M58 80 L52 91 L57 90 Z M62 80 L68 91 L63 90 Z" fill="#e6355a" stroke="#78142b" stroke-width="1.6"/>
+      <circle cx="60" cy="77.5" r="3.6" fill="#ff7a98" stroke="#78142b" stroke-width="1.6"/>
+    `),
+    killer_panther: wrap(`
+      <defs>
+        <radialGradient id="kpFur" cx="42%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#ffd966"/>
+          <stop offset="65%" stop-color="#f09c24"/>
+          <stop offset="100%" stop-color="#bd6212"/>
+        </radialGradient>
+      </defs>
+      <!-- Sleek Whipping Panther Tail -->
+      <path d="M84 90 Q110 82 108 50 Q106 38 96 42" fill="none" stroke="#4a2409" stroke-width="11" stroke-linecap="round"/>
+      <path d="M84 90 Q110 82 108 50 Q106 38 96 42" fill="none" stroke="#f09c24" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="96" cy="42" r="5" fill="#7a320c" stroke="#4a2409" stroke-width="2"/>
+      <!-- Muscular Feline Body -->
+      <ellipse cx="60" cy="84" rx="27" ry="22" fill="url(#kpFur)" stroke="#4a2409" stroke-width="2.8"/>
+      <ellipse cx="60" cy="88" rx="14" ry="13" fill="#fff0c2"/>
+      <!-- Sharp Big-Cat Paws with Claws -->
+      <ellipse cx="45" cy="102" rx="10" ry="6.5" fill="#ffcf6b" stroke="#4a2409" stroke-width="2.4"/>
+      <ellipse cx="75" cy="102" rx="10" ry="6.5" fill="#ffcf6b" stroke="#4a2409" stroke-width="2.4"/>
+      <path d="M40 105 L38 109 M45 106 L45 110 M50 105 L52 109 M70 105 L68 109 M75 106 L75 110 M80 105 L82 109" stroke="#fffdf5" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Fluffy Wild Mane -->
+      <path d="M26 58 Q22 36 42 26 Q60 16 78 26 Q98 36 94 58 Q96 74 78 78 Q60 84 42 78 Q24 74 26 58 Z" fill="#b85414" stroke="#4a2409" stroke-width="2.6"/>
+      <!-- Pointed Lynx/Panther Ears -->
+      <path d="M34 40 L24 12 L50 28 Z" fill="url(#kpFur)" stroke="#4a2409" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M36 36 L30 19 L46 29 Z" fill="#ffb0be"/>
+      <path d="M86 40 L96 12 L70 28 Z" fill="url(#kpFur)" stroke="#4a2409" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M84 36 L90 19 L74 29 Z" fill="#ffb0be"/>
+      <!-- Sleek Feline Face -->
+      <path d="M34 48 Q35 29 60 28 Q85 29 86 48 Q88 58 80 65 Q70 72 60 72 Q50 72 40 65 Q32 58 34 48 Z" fill="url(#kpFur)" stroke="#4a2409" stroke-width="2.6"/>
+      <ellipse cx="60" cy="61" rx="14" ry="9" fill="#fff0c7"/>
+      <!-- Tiger Forehead Stripes -->
+      <path d="M60 29 L60 39 M52 31 L55 38 M68 31 L65 38" stroke="#7a320c" stroke-width="3" stroke-linecap="round"/>
+      <!-- Fierce Yet Noble Emerald Cat Eyes -->
+      <path d="M40 46 Q48 44 54 50 Q47 55 41 51 Z" fill="#fff" stroke="#2a1406" stroke-width="1.8"/>
+      <circle cx="48" cy="49.5" r="3.2" fill="#1ca34c"/><circle cx="48" cy="49.5" r="1.4" fill="#111"/><circle cx="46.5" cy="48" r="1.2" fill="#fff"/>
+      <path d="M80 46 Q72 44 66 50 Q73 55 79 51 Z" fill="#fff" stroke="#2a1406" stroke-width="1.8"/>
+      <circle cx="72" cy="49.5" r="3.2" fill="#1ca34c"/><circle cx="72" cy="49.5" r="1.4" fill="#111"/><circle cx="70.5" cy="48" r="1.2" fill="#fff"/>
+      <!-- Whiskers -->
+      <path d="M38 58 L23 56 M38 62 L24 65 M82 58 L97 56 M82 62 L96 65" stroke="#5c2d0e" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Nose & Saber Cat Fangs -->
+      <path d="M56 56 Q60 54 64 56 L60 60.5 Z" fill="#5c231e"/>
+      <path d="M50 62 Q55 66 60 62 Q65 66 70 62" fill="none" stroke="#4a2409" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="51,63 54,71 57,64" fill="#ffffff" stroke="#4a2409" stroke-width="1.2"/>
+      <polygon points="69,63 66,71 63,64" fill="#ffffff" stroke="#4a2409" stroke-width="1.2"/>
+      <!-- Bianca's Flowing Crimson Scarf/Ribbon -->
+      <path d="M38 71 Q60 80 82 71 L78 80 Q60 88 42 80 Z" fill="#e82e50" stroke="#6b1022" stroke-width="2"/>
+      <path d="M68 77 L82 92 L72 92 L62 81 Z" fill="#ff476c" stroke="#6b1022" stroke-width="1.8"/>
+    `),
     unicorn: wrap(`
       <ellipse cx="60" cy="80" rx="26" ry="22" fill="#f2f8ff" stroke="#4f6d99" stroke-width="2.8"/>
       <path d="M44 64 Q44 34 62 32 Q78 34 78 64 Z" fill="#ffffff" stroke="#4f6d99" stroke-width="2.8"/>
