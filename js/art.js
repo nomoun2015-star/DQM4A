@@ -64,6 +64,38 @@
       <path d="M54 71 Q60 76 66 71" fill="none" stroke="#a85662" stroke-width="2.2" stroke-linecap="round"/>
       <!-- Magic star -->
       <path d="M22 24 L25 30 L31 33 L25 36 L22 42 L19 36 L13 33 L19 30 Z" fill="#d9fbff"/>
+    `),
+    debora: wrap(`
+      <defs><radialGradient id="bgD" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffc2d4"/><stop offset="100%" stop-color="#7a163b"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="56" fill="url(#bgD)" stroke="#ffe0ea" stroke-width="3"/>
+      <!-- Glossy jet-black long wavy hair -->
+      <path d="M22 64 Q22 18 60 15 Q98 18 98 64 Q100 98 86 108 L34 108 Q20 98 22 64Z" fill="#231c2e" stroke="#0c0814" stroke-width="2.5"/>
+      <path d="M32 34 Q46 22 60 24 Q74 22 88 34" fill="none" stroke="#5b4978" stroke-width="3" opacity="0.55"/>
+      <!-- Crimson Rose & Gold Hair Ornament -->
+      <circle cx="84" cy="34" r="9" fill="#e6294f" stroke="#5e0c1e" stroke-width="2"/>
+      <circle cx="84" cy="34" r="4.5" fill="#ff6685"/>
+      <path d="M90 38 L99 42 L91 45 Z" fill="#ffd94a" stroke="#7a540e" stroke-width="1.3"/>
+      <!-- Glamorous Crimson & Black Noble Dress -->
+      <path d="M28 112 Q34 84 60 84 Q86 84 92 112 Z" fill="#b81d3d" stroke="#4a0918" stroke-width="2.5"/>
+      <path d="M40 86 Q60 98 80 86 L74 104 Q60 110 46 104 Z" fill="#2b1e36" stroke="#ffd94a" stroke-width="2"/>
+      <!-- Gold Choker & Ruby Pendant -->
+      <path d="M48 83 Q60 89 72 83" fill="none" stroke="#ffd94a" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="60,86 64,92 60,98 56,92" fill="#ff385c" stroke="#ffe680" stroke-width="1.4"/>
+      <!-- Face -->
+      <ellipse cx="60" cy="58" rx="22" ry="24" fill="#ffe6d4" stroke="#b07c63" stroke-width="2"/>
+      <!-- Stylish side-swept bangs -->
+      <path d="M36 49 Q47 28 62 34 Q75 28 84 49 Q73 41 64 48 Q56 38 46 49 Q40 44 36 49Z" fill="#231c2e" stroke="#0c0814" stroke-width="1.8"/>
+      <!-- Confident sharp crimson-amber eyes -->
+      <path d="M43 57 Q49 53 55 58 Q50 64 44 61 Z" fill="#fff" stroke="#1c1018" stroke-width="1.6"/>
+      <circle cx="49.5" cy="58.5" r="3.4" fill="#a81d3d"/><circle cx="48.5" cy="57.2" r="1.4" fill="#fff"/>
+      <path d="M77 57 Q71 53 65 58 Q70 64 76 61 Z" fill="#fff" stroke="#1c1018" stroke-width="1.6"/>
+      <circle cx="70.5" cy="58.5" r="3.4" fill="#a81d3d"/><circle cx="69.5" cy="57.2" r="1.4" fill="#fff"/>
+      <!-- Confident smirk & blush -->
+      <ellipse cx="42" cy="65" rx="3.8" ry="2" fill="#ff8fa8" opacity="0.55"/>
+      <ellipse cx="78" cy="65" rx="3.8" ry="2" fill="#ff8fa8" opacity="0.55"/>
+      <path d="M53 71 Q61 76 68 69" fill="none" stroke="#b52b48" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Sparkle -->
+      <path d="M22 24 L25 30 L31 33 L25 36 L22 42 L19 36 L13 33 L19 30 Z" fill="#ffe680"/>
     `)
   };
 

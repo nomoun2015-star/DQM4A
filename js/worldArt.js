@@ -30,10 +30,11 @@
   }
 
   // =========================================================================
-  // 1. HIGH-DETAIL CHIBI JRPG CHARACTER SPRITES (BIANCA & FLORA)
+  // 1. HIGH-DETAIL CHIBI JRPG CHARACTER SPRITES (BIANCA, FLORA & DEBORA)
   // =========================================================================
   function drawHeroChibi(ctx, cx, cy, heroId, facing, walkPhase, isLeader, time) {
     const isBianca = heroId === 'bianca';
+    const isDebora = heroId === 'debora';
     const step = Math.sin(walkPhase);
     const bob = Math.abs(Math.cos(walkPhase)) * 2.4;
     const sway = step * 1.4;
@@ -59,7 +60,7 @@
     // ---- Feet / Boots (animated stride!) ----
     const leftFootY = 12 + step * 3.2;
     const rightFootY = 12 - step * 3.2;
-    ctx.fillStyle = isBianca ? '#6b3b1e' : '#2a4585';
+    ctx.fillStyle = isBianca ? '#6b3b1e' : (isDebora ? '#361426' : '#2a4585');
     ctx.strokeStyle = '#1b1620';
     ctx.lineWidth = 1.8;
     // Left boot
@@ -85,6 +86,14 @@
       ctx.fillStyle = '#2ecc71';
       ctx.beginPath();
       ctx.arc(braidX, 7 + sway * 0.5, 3.2, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else if (isDebora) {
+      // Debora's glossy jet-black flowing long hair
+      ctx.fillStyle = '#241b30';
+      ctx.strokeStyle = '#0d0814';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-14, -10, 28, 23, 10);
       ctx.fill(); ctx.stroke();
     } else {
       // Flora's flowing sky-blue long hair
@@ -127,6 +136,30 @@
       ctx.quadraticCurveTo(0, 8.5, -9, 4.5);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
+    } else if (isDebora) {
+      // Debora's glamorous crimson & black-gold dress
+      ctx.fillStyle = '#c41e42';
+      ctx.strokeStyle = '#4a0918';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      ctx.moveTo(-9.5, -1);
+      ctx.lineTo(9.5, -1);
+      ctx.lineTo(13.5, 13.5);
+      ctx.quadraticCurveTo(0, 16, -13.5, 13.5);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Black corset accent & gold trim
+      ctx.fillStyle = '#261a33';
+      ctx.fillRect(-6, 1, 12, 7.5);
+      ctx.strokeStyle = '#ffd94a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-12, 12.2); ctx.quadraticCurveTo(0, 15, 12, 12.2);
+      ctx.stroke();
+      // Gold necklace jewel
+      ctx.fillStyle = '#ffd94a';
+      ctx.beginPath(); ctx.arc(0, 2, 2.4, 0, Math.PI * 2); ctx.fill();
     } else {
       // Flora's royal blue pleated dress with white apron/trim
       ctx.fillStyle = '#3664c2';
@@ -161,7 +194,7 @@
       ctx.beginPath(); ctx.arc(0, 3.5, 2.3, 0, Math.PI * 2); ctx.fill();
     }
 
-    // ---- Arms & Accessory (Wand/Staff!) ----
+    // ---- Arms & Accessory (Wand/Fan!) ----
     const armSwing = step * 2.5;
     ctx.fillStyle = '#ffe2c4';
     ctx.strokeStyle = '#8f5d3c';
@@ -169,17 +202,24 @@
     ctx.beginPath(); ctx.arc(-10.5, 4 + armSwing * 0.4, 3.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(10.5, 4 - armSwing * 0.4, 3.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    // Flora holds tiny crystal wand; Bianca holds golden tamer bell-wand
-    if (!isBianca && facing !== 'up') {
+    // Flora holds crystal wand; Debora holds crimson-gold folding fan!
+    if (!isBianca && !isDebora && facing !== 'up') {
       ctx.strokeStyle = '#d9b04c';
       ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(12, 8); ctx.lineTo(15, -8); ctx.stroke();
       ctx.fillStyle = '#6ef2ff';
       ctx.beginPath(); ctx.arc(15, -9.5, 3.2, 0, Math.PI * 2); ctx.fill();
+    } else if (isDebora && facing !== 'up') {
+      ctx.fillStyle = '#ff385c';
+      ctx.strokeStyle = '#ffd94a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(11, 5); ctx.lineTo(19, -3); ctx.arc(11, 5, 9, -0.7, 0.25); ctx.closePath();
+      ctx.fill(); ctx.stroke();
     }
 
     // ---- Chibi Head ----
-    ctx.fillStyle = isBianca ? '#ffe2c6' : '#ffebd9';
+    ctx.fillStyle = isBianca ? '#ffe2c6' : (isDebora ? '#ffe6d4' : '#ffebd9');
     ctx.strokeStyle = '#754c33';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
@@ -187,8 +227,8 @@
     ctx.fill(); ctx.stroke();
 
     // ---- Hair Crown & Bangs ----
-    ctx.fillStyle = isBianca ? '#f5c747' : '#5ba8f0';
-    ctx.strokeStyle = isBianca ? '#784c0e' : '#1e4278';
+    ctx.fillStyle = isBianca ? '#f5c747' : (isDebora ? '#241b30' : '#5ba8f0');
+    ctx.strokeStyle = isBianca ? '#784c0e' : (isDebora ? '#0d0814' : '#1e4278');
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(0, -12.5, 12.2, Math.PI * 0.92, Math.PI * 2.08);
@@ -208,14 +248,14 @@
     ctx.fill(); ctx.stroke();
 
     // Hair highlight shine
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.strokeStyle = isDebora ? 'rgba(180, 150, 235, 0.45)' : 'rgba(255, 255, 255, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(0, -14, 8, Math.PI * 1.15, Math.PI * 1.72);
     ctx.stroke();
 
     // Accessories on Head
-    if (!isBianca) {
+    if (!isBianca && !isDebora) {
       // Flora's white royal headband + sapphire gem
       ctx.strokeStyle = '#f5faff';
       ctx.lineWidth = 3.2;
@@ -228,6 +268,16 @@
       ctx.beginPath();
       ctx.moveTo(0, -25.5); ctx.lineTo(3.5, -22); ctx.lineTo(0, -18.5); ctx.lineTo(-3.5, -22); ctx.closePath();
       ctx.fill(); ctx.stroke();
+    } else if (isDebora) {
+      // Debora's crimson rose & gold hair ornament on top-right
+      ctx.fillStyle = '#ff2e55';
+      ctx.strokeStyle = '#5e0a1c';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(9.5, -18.5, 4.2, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffd94a';
+      ctx.beginPath(); ctx.arc(13, -16, 1.8, 0, Math.PI * 2); ctx.fill();
     } else {
       // Bianca's cute hair ribbon bow on top-left
       ctx.fillStyle = '#2ecc71';
@@ -241,7 +291,7 @@
     // ---- Expressive Anime Eyes & Blush (unless facing up) ----
     if (facing !== 'up') {
       const lookX = facing === 'left' ? -2.4 : (facing === 'right' ? 2.4 : 0);
-      const eyeCol = isBianca ? '#255c2e' : '#1b4791';
+      const eyeCol = isBianca ? '#255c2e' : (isDebora ? '#a81d3d' : '#1b4791');
 
       [-4.2 + lookX, 4.2 + lookX].forEach(ex => {
         ctx.fillStyle = '#ffffff';
@@ -257,8 +307,8 @@
       ctx.beginPath(); ctx.ellipse(-7 + lookX, -5.2, 2.2, 1.2, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(7 + lookX, -5.2, 2.2, 1.2, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Gentle smile
-      ctx.strokeStyle = '#9e4e44';
+      // Gentle smile / confident smirk
+      ctx.strokeStyle = isDebora ? '#b52b48' : '#9e4e44';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(lookX, -4.6, 2.4, 0.15 * Math.PI, 0.85 * Math.PI);

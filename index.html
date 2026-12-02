@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ビアンカ＆フローラのモンスターズ大冒険</title>
-  <meta name="description" content="ビアンカとフローラがモンスターをスカウト＆配合して大冒険するドラゴンクエストモンスターズ風RPG！">
+  <title>ビアンカ＆フローラ＆デボラのモンスターズ大冒険</title>
+  <meta name="description" content="ビアンカ・フローラ・デボラの3人がモンスターをスカウト＆配合して大冒険するドラゴンクエストモンスターズ風RPG！">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <section id="title-screen" class="title-screen">
       <div class="title-box dq-window">
         <p class="title-eyebrow">MONSTER MASTER GRAND ADVENTURE RPG</p>
-        <h1 class="title-main">ビアンカ＆フローラの<br>モンスターズ大冒険</h1>
+        <h1 class="title-main">ビアンカ＆フローラ＆デボラの<br>モンスターズ大冒険</h1>
         <p class="title-sub">スカウト × 配合 × 3vs3大バトル！最強のモンスターチームで星降りの魔王を討て！</p>
 
         <div class="title-heroes">
@@ -27,8 +27,13 @@
             <div class="hero-name">フローラ</div>
             <div class="hero-perk">✨ 呪文威力+15%＆MP回復<br>💖 特技「聖なる祝福」</div>
           </button>
+          <button class="hero-pick-card" data-hero="debora" id="pick-debora">
+            <div class="hero-art" id="title-art-debora"></div>
+            <div class="hero-name">デボラ</div>
+            <div class="hero-perk">👑 会心+18%＆獲得G 1.5倍<br>⚡ 特技「女王の命令」</div>
+          </button>
         </div>
-        <p class="title-partner-note">※ 2人は一緒に旅をします！リーダーは冒険中でもいつでも交代できます。</p>
+        <p class="title-partner-note">※ 3人は一緒に旅をします！リーダーは冒険中でもいつでも交代できます。</p>
 
         <div class="title-buttons">
           <button id="btn-continue" class="dq-btn gold hidden">つづきから冒険する</button>
@@ -77,7 +82,7 @@
 
       <!-- Bottom HUD: Leader + Active 3-Monster Party -->
       <footer class="bottom-hud">
-        <div class="leader-card dq-window" id="leader-card" title="クリックでビアンカ／フローラ交代">
+        <div class="leader-card dq-window" id="leader-card" title="クリックでビアンカ／フローラ／デボラ交代">
           <div id="hud-leader-art" class="leader-art"></div>
           <div class="leader-info">
             <div class="leader-name-row">
@@ -219,7 +224,7 @@
         </div>
         <div class="party-modal-bar">
           <div>現在のリーダー：<b id="pm-leader-name">ビアンカ</b></div>
-          <button id="btn-pm-swap-leader" class="mini-btn">ビアンカ ⇄ フローラ交代</button>
+          <button id="btn-pm-swap-leader" class="mini-btn">リーダー交代 ⇄</button>
           <button id="btn-pm-heal-all" class="mini-btn">🌿 やくそうで回復</button>
         </div>
 
@@ -288,7 +293,7 @@
       <div class="modal-box wide dq-window center">
         <div class="victory-badge">✦ GRAND MONSTER MASTER ✦</div>
         <h2 class="victory-title">星降りの魔王を撃破！</h2>
-        <p class="victory-sub">ビアンカとフローラ、そして大切な仲間モンスターたちの絆が世界に光を取り戻した！</p>
+        <p class="victory-sub">ビアンカ・フローラ・デボラ、そして大切な仲間モンスターたちの絆が世界に光を取り戻した！</p>
 
         <div id="victory-party-showcase" class="victory-party"></div>
 

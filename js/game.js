@@ -28,12 +28,17 @@
       this.py = 8;
       this.prevPx = 8;
       this.prevPy = 9;
+      this.prev2Px = 8;
+      this.prev2Py = 10;
       this.visPx = 8;
       this.visPy = 8;
       this.visPrevPx = 8;
       this.visPrevPy = 9;
+      this.visPrev2Px = 8;
+      this.visPrev2Py = 10;
       this.facing = 'down';
       this.followerFacing = 'up';
+      this.follower2Facing = 'up';
       this.walkPhase = 0;
       this.walkTarget = null;
       this.moveTimer = 0;
@@ -145,6 +150,7 @@
     initTitleArt() {
       document.getElementById('title-art-bianca').innerHTML = window.ArtLib.getHeroSVG('bianca');
       document.getElementById('title-art-flora').innerHTML = window.ArtLib.getHeroSVG('flora');
+      document.getElementById('title-art-debora').innerHTML = window.ArtLib.getHeroSVG('debora');
     }
 
     // =========================================================================
@@ -405,12 +411,19 @@
       this.showDialogue(
         'bianca',
         'ビアンカ',
-        'さぁフローラ！私たちのモンスターズ大冒険の始まりだよっ！\nまずは北の『緑の草原』へ出て、モンスターを「スカウト」して仲間にしよう！\n仲間がLv.5以上になったら、この町の『配合のほこら』で強いモンスターを生み出せるんだって！',
+        'さぁフローラ、デボラさん！私たちのモンスターズ大冒険の始まりだよっ！\nまずは北の『緑の草原』へ出て、モンスターを「スカウト」して仲間にしよう！\n仲間がLv.5以上になったら、この町の『配合のほこら』で強いモンスターを生み出せるんだって！',
         () => {
           this.showDialogue(
             'flora',
             'フローラ',
-            'ふふ、楽しみですわビアンカさん♪\n疲れたら中央の『回復の泉』でいつでも全回復できますし、画面上の「ルーラ」でいつでも町へ戻れますよ。\nまずは3体目の仲間をスカウトしに北へ参りましょう！'
+            'ふふ、楽しみですわ♪\n疲れたら中央の『回復の泉』でいつでも全回復できますし、画面上の「ルーラ」でいつでも町へ戻れますよ。',
+            () => {
+              this.showDialogue(
+                'debora',
+                'デボラ',
+                'まったく、あんたたちだけに任せておけないわね！\n私をリーダーにすれば「会心率UP」に「お金ザクザク1.5倍」よ。左下の顔をクリックして、いつでも私に交代しなさいよねっ！'
+              );
+            }
           );
         }
       );
@@ -441,11 +454,17 @@
     }
 
     swapLeader() {
-      this.state.leader = this.state.leader === 'bianca' ? 'flora' : 'bianca';
+      const order = ['bianca', 'flora', 'debora'];
+      const curIdx = order.indexOf(this.state.leader);
+      this.state.leader = order[(curIdx + 1) % order.length];
       window.MonstersAudio.confirm();
       this.updateHUD();
-      const name = this.state.leader === 'bianca' ? 'ビアンカ（攻撃＆スカウト率UP！）' : 'フローラ（呪文威力＆MP回復UP！）';
-      this.showToast(`✨ リーダーを ${name} に交代した！`);
+      const labels = {
+        bianca: 'ビアンカ（攻撃＆スカウト率+12%！）',
+        flora: 'フローラ（呪文+15%＆毎ターンMP回復！）',
+        debora: 'デボラ（会心+18%＆獲得ゴールド1.5倍！）'
+      };
+      this.showToast(`✨ リーダーを ${labels[this.state.leader]} に交代した！`);
       this.saveGame();
     }
 
@@ -461,10 +480,14 @@
       this.py = sy;
       this.prevPx = sx;
       this.prevPy = clamp(sy + 1, 0, ROWS - 1);
+      this.prev2Px = sx;
+      this.prev2Py = clamp(sy + 2, 0, ROWS - 1);
       this.visPx = this.px;
       this.visPy = this.py;
       this.visPrevPx = this.prevPx;
       this.visPrevPy = this.prevPy;
+      this.visPrev2Px = this.prev2Px;
+      this.visPrev2Py = this.prev2Py;
       this.walkTarget = null;
 
       this.spawnWildFieldMonsters(m);
@@ -576,6 +599,14 @@
         return;
       }
 
+      const f2dx = this.prevPx - this.prev2Px;
+      const f2dy = this.prevPy - this.prev2Py;
+      if (Math.abs(f2dx) + Math.abs(f2dy) > 0) {
+        if (f2dx < 0) this.follower2Facing = 'left';
+        else if (f2dx > 0) this.follower2Facing = 'right';
+        else if (f2dy < 0) this.follower2Facing = 'up';
+        else this.follower2Facing = 'down';
+      }
       const fdx = this.px - this.prevPx;
       const fdy = this.py - this.prevPy;
       if (Math.abs(fdx) + Math.abs(fdy) > 0) {
@@ -584,6 +615,8 @@
         else if (fdy < 0) this.followerFacing = 'up';
         else this.followerFacing = 'down';
       }
+      this.prev2Px = this.prevPx;
+      this.prev2Py = this.prevPy;
       this.prevPx = this.px;
       this.prevPy = this.py;
       this.px = nx;
@@ -874,7 +907,9 @@
       this.dom.cmdActorBanner.textContent = `▶ ${actor.name} の行動を選ぼう（クリックでターゲット変更）`;
       this.dom.cmdScout.disabled = !b.canScout;
       this.dom.cmdRun.disabled = !b.canRun;
-      const hName = this.state.leader === 'bianca' ? '🔥 ビアンカ応援' : '💖 フローラ祝福';
+      const hName = this.state.leader === 'bianca'
+        ? '🔥 ビアンカ応援'
+        : (this.state.leader === 'debora' ? '👑 デボラ命令' : '💖 フローラ祝福');
       this.dom.cmdHeroSkill.textContent = b.heroSkillCd > 0 ? `${hName} (${b.heroSkillCd})` : hName;
       this.dom.cmdHeroSkill.disabled = b.heroSkillCd > 0;
       this.renderBattleFighters();
@@ -998,6 +1033,27 @@
           }
         });
         this.logBattle('🔥 ビアンカの「全力応援」！味方全員の攻撃力＆スカウト気迫が大幅UP！', 'accent');
+      } else if (this.state.leader === 'debora') {
+        window.MonstersAudio.buff();
+        const eIds = b.enemies.map((e, i) => e.hp > 0 ? `f-enemy-${i}` : null).filter(Boolean);
+        if (window.BattleFX) {
+          window.BattleFX.play('buff', aliveIds[0] || 'f-ally-0', aliveIds);
+          window.BattleFX.play('debuff', aliveIds[0] || 'f-ally-0', eIds);
+        }
+        b.allies.forEach((a, i) => {
+          if (a.hp > 0) {
+            this.animateFighter(`f-ally-${i}`, 'cast-glow');
+            a.atkBuff = Math.min(2.0, a.atkBuff + 0.42);
+            this.popDamage(`f-ally-${i}`, '会心気迫!', 'crit');
+          }
+        });
+        b.enemies.forEach((e, i) => {
+          if (e.hp > 0) {
+            e.defBuff = Math.max(0.5, e.defBuff - 0.25);
+            this.popDamage(`f-enemy-${i}`, '守備↓');
+          }
+        });
+        this.logBattle('👑 デボラの「女王の命令」！「さあ、さっさと片付けなさい！」味方攻撃大幅UP＆敵全体守備ダウン！', 'accent');
       } else {
         window.MonstersAudio.heal();
         if (window.BattleFX) window.BattleFX.play('heal', aliveIds[0] || 'f-ally-0', aliveIds);
@@ -1163,7 +1219,8 @@
 
     calcDamage(attacker, defender, opts = {}) {
       const spDef = window.MonstersData.MONSTERS[defender.speciesId];
-      const isCrit = opts.forceCrit || Math.random() < 0.08;
+      const critChance = (opts.isAlly && this.state.leader === 'debora') ? 0.26 : 0.08;
+      const isCrit = opts.forceCrit || Math.random() < critChance;
       if (spDef.isMetal && !isCrit && opts.type !== 'breath') {
         return { dmg: Math.random() < 0.7 ? 1 : 2, crit: false };
       }
@@ -1433,9 +1490,10 @@
         goldGain += Math.round(sp.gold * (1 + (e.lv - 1) * 0.1));
       });
       if (wasScouted) { expGain = Math.round(expGain * 0.65); goldGain = Math.round(goldGain * 0.5); }
+      if (this.state.leader === 'debora') { goldGain = Math.round(goldGain * 1.5); }
 
       this.state.gold += goldGain;
-      this.logBattle(`🏆 勝利！ 経験値 ${expGain} ・ ${goldGain} G を手に入れた！`, 'accent');
+      this.logBattle(`🏆 勝利！ 経験値 ${expGain} ・ ${goldGain} G${this.state.leader === 'debora' ? '（デボラ効果1.5倍!）' : ''} を手に入れた！`, 'accent');
 
       // Award EXP to all active party monsters (even newly scouted!)
       let leveled = false;
@@ -1644,7 +1702,12 @@
 
     renderPartyModal() {
       const rankCol = r => window.MonstersData.RANK_COLORS[r] || '#ccc';
-      this.dom.pmLeaderName.textContent = this.state.leader === 'bianca' ? 'ビアンカ（攻撃＆スカウト率UP）' : 'フローラ（呪文＆MP回復UP）';
+      const pmLabels = {
+        bianca: 'ビアンカ（攻撃＆スカウト率+12%）',
+        flora: 'フローラ（呪文+15%＆毎ターンMP回復）',
+        debora: 'デボラ（会心+18%＆獲得ゴールド1.5倍）'
+      };
+      this.dom.pmLeaderName.textContent = pmLabels[this.state.leader] || pmLabels.bianca;
 
       const cardHTML = (m, role) => {
         const sp = window.MonstersData.MONSTERS[m.speciesId];
@@ -1845,7 +1908,7 @@
 
       const teamNames = this.state.party.map(m => `${m.name}${m.plus ? `+${m.plus}` : ''}(Lv.${m.lv})`).join(' / ');
       this.shareText =
-        `🌟『ビアンカ＆フローラのモンスターズ大冒険』クリア！\n` +
+        `🌟『ビアンカ＆フローラ＆デボラのモンスターズ大冒険』クリア！\n` +
         `⚔️ 殿堂入りパーティ：${teamNames}\n` +
         `📖 図鑑：${zFound}/${zTotal} ｜ ✨ 配合：${this.state.stats.synths}回 ｜ 🏆 格闘場：${bestCup}\n` +
         `⏱️ プレイ時間：${timeStr}`;
@@ -1907,10 +1970,15 @@
       this.dom.areaQuest.textContent = this.getCurrentObjective();
       this.dom.hudGold.textContent = String(this.state.gold);
 
-      const isB = this.state.leader === 'bianca';
+      const heroMeta = {
+        bianca: { name: 'ビアンカ', perk: '攻撃＆スカウト率+12%' },
+        flora:  { name: 'フローラ', perk: '呪文+15%＆毎ターンMP回復' },
+        debora: { name: 'デボラ',   perk: '会心+18%＆獲得G 1.5倍' }
+      };
+      const hm = heroMeta[this.state.leader] || heroMeta.bianca;
       this.dom.hudLeaderArt.innerHTML = window.ArtLib.getHeroSVG(this.state.leader);
-      this.dom.hudLeaderName.textContent = isB ? 'ビアンカ' : 'フローラ';
-      this.dom.hudLeaderPerk.textContent = isB ? '攻撃＆スカウト率+12%' : '呪文+15%＆毎ターンMP回復';
+      this.dom.hudLeaderName.textContent = hm.name;
+      this.dom.hudLeaderPerk.textContent = hm.perk;
 
       const rankCol = r => window.MonstersData.RANK_COLORS[r] || '#ccc';
       let strip = '';
@@ -1989,13 +2057,15 @@
         }
       }
 
-      // Smooth visual gliding for Bianca, Flora & wild roaming monsters
+      // Smooth visual gliding for Bianca, Flora, Debora & wild roaming monsters
       const glide = Math.min(1, dt * 16);
       const movingNow = Math.hypot(this.px - this.visPx, this.py - this.visPy) > 0.03;
       this.visPx += (this.px - this.visPx) * glide;
       this.visPy += (this.py - this.visPy) * glide;
       this.visPrevPx += (this.prevPx - this.visPrevPx) * glide;
       this.visPrevPy += (this.prevPy - this.visPrevPy) * glide;
+      this.visPrev2Px += (this.prev2Px - this.visPrev2Px) * glide;
+      this.visPrev2Py += (this.prev2Py - this.visPrev2Py) * glide;
       if (movingNow) {
         this.walkPhase += dt * 15;
       } else {
@@ -2140,17 +2210,24 @@
         });
       }
 
-      // Bianca & Flora Walking Together (High-Detail Chibi JRPG Sprites!)
-      const leaderHero = this.state.leader;
-      const followerHero = leaderHero === 'bianca' ? 'flora' : 'bianca';
+      // Bianca, Flora & Debora Walking Together in a Classic 3-Heroine Train!
+      const allHeroes = ['bianca', 'flora', 'debora'];
+      const leaderHero = allHeroes.includes(this.state.leader) ? this.state.leader : 'bianca';
+      const others = allHeroes.filter(h => h !== leaderHero);
       const lx = this.visPx * TILE + TILE / 2;
       const ly = this.visPy * TILE + TILE / 2;
       const fx = this.visPrevPx * TILE + TILE / 2;
       const fy = this.visPrevPy * TILE + TILE / 2;
+      const f2x = this.visPrev2Px * TILE + TILE / 2;
+      const f2y = this.visPrev2Py * TILE + TILE / 2;
 
       drawables.push({
+        y: f2y,
+        draw: () => WA.drawHeroChibi(ctx, f2x, f2y, others[1], this.follower2Facing, this.walkPhase + 2.8, false, this.animTime)
+      });
+      drawables.push({
         y: fy,
-        draw: () => WA.drawHeroChibi(ctx, fx, fy, followerHero, this.followerFacing, this.walkPhase + 1.4, false, this.animTime)
+        draw: () => WA.drawHeroChibi(ctx, fx, fy, others[0], this.followerFacing, this.walkPhase + 1.4, false, this.animTime)
       });
       drawables.push({
         y: ly,
