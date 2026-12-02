@@ -451,7 +451,7 @@
   }
 
   // =========================================================================
-  // 4. ILLUSTRATED TOWN BUILDINGS, SHRINES & TREASURE CHESTS
+  // 4. DRAGON QUEST-STYLE DEFORMED TOWN BUILDINGS, SHRINES & TREASURE CHESTS
   // =========================================================================
   function drawFacility(ctx, f, TILE, time) {
     const x = f.x * TILE;
@@ -462,132 +462,373 @@
     const cy = y + h / 2;
 
     ctx.save();
-    // Base courtyard stone pad
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-    ctx.beginPath(); ctx.roundRect(x + 4, y + 10, w - 4, h - 4, 12); ctx.fill();
 
-    if (f.kind === 'heal') {
-      // Sparkling Healing Crystal Fountain
-      ctx.fillStyle = '#cfdbe8';
-      ctx.strokeStyle = '#526880';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.ellipse(cx, cy + 4, w * 0.44, h * 0.38, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (f.kind === 'arena') {
+      // ---- キングスライム型・モンスター闘技場！（口が入口！） ----
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+      ctx.beginPath(); ctx.ellipse(cx, y + h - 4, w * 0.5, 13, 0, 0, Math.PI * 2); ctx.fill();
 
-      const wg = ctx.createRadialGradient(cx, cy + 2, 4, cx, cy + 2, w * 0.36);
-      wg.addColorStop(0, '#aef9ff');
-      wg.addColorStop(0.6, '#28b4f0');
-      wg.addColorStop(1, '#1264a8');
-      ctx.fillStyle = wg;
-      ctx.beginPath(); ctx.ellipse(cx, cy + 4, w * 0.35, h * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+      // Flanking fluttering arena banners
+      const wave = Math.sin(time * 5) * 2.5;
+      [-1, 1].forEach(side => {
+        const bx = cx + side * 46;
+        ctx.strokeStyle = '#ffd94a'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(bx, y + h - 10); ctx.lineTo(bx, y + 36); ctx.stroke();
+        ctx.fillStyle = '#e6294f'; ctx.strokeStyle = '#5e0c1e'; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(bx, y + 37);
+        ctx.lineTo(bx + side * 12, y + 42 + wave);
+        ctx.lineTo(bx, y + 51);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      });
 
-      // Animated water ripple
-      const r = 10 + ((time * 16) % 20);
-      ctx.strokeStyle = `rgba(255, 255, 255, ${1 - (r - 10) / 22})`;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.ellipse(cx, cy + 4, r, r * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
-
-      // Central floating crystal
-      const fy = cy - 10 + Math.sin(time * 4) * 3;
-      ctx.fillStyle = '#7df9ff';
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
+      // Giant glossy blue Slime Building Body!
+      const sg = ctx.createRadialGradient(cx - 16, y + 36, 8, cx, y + 56, 56);
+      sg.addColorStop(0, '#9be2ff');
+      sg.addColorStop(0.45, '#2b95f5');
+      sg.addColorStop(1, '#124c9e');
+      ctx.fillStyle = sg;
+      ctx.strokeStyle = '#0c2a5c';
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.moveTo(cx, fy - 14); ctx.lineTo(cx + 9, fy); ctx.lineTo(cx, fy + 10); ctx.lineTo(cx - 9, fy); ctx.closePath();
-      ctx.fill(); ctx.stroke();
-
-    } else if (f.kind === 'synthesis') {
-      // Marble Synthesis Shrine with Floating Purple-Gold Star
-      ctx.fillStyle = '#d8d4e8';
-      ctx.strokeStyle = '#4c3b73';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.roundRect(x + 8, y + 26, w - 16, h - 32, 6); ctx.fill(); ctx.stroke();
-
-      // Purple mystic dome roof
-      const dg = ctx.createLinearGradient(x, y, x, y + 42);
-      dg.addColorStop(0, '#b57dff');
-      dg.addColorStop(1, '#5824a3');
-      ctx.fillStyle = dg;
-      ctx.beginPath();
-      ctx.arc(cx, y + 32, w * 0.42, Math.PI, 0);
+      ctx.moveTo(cx, y + 8);
+      ctx.bezierCurveTo(cx + 12, y + 26, cx + 48, y + 40, cx + 47, y + 72);
+      ctx.quadraticCurveTo(cx + 46, y + h - 4, cx, y + h - 4);
+      ctx.quadraticCurveTo(cx - 46, y + h - 4, cx - 47, y + 72);
+      ctx.bezierCurveTo(cx - 48, y + 40, cx - 12, y + 26, cx, y + 8);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
 
-      // Golden archway door
-      ctx.fillStyle = '#241047';
-      ctx.beginPath(); ctx.roundRect(cx - 14, y + 48, 28, h - 54, [12, 12, 0, 0]); ctx.fill();
-      ctx.strokeStyle = '#ffd94a'; ctx.lineWidth = 2; ctx.stroke();
+      // Glossy slime shine highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+      ctx.beginPath(); ctx.ellipse(cx - 20, y + 44, 10, 5.5, -0.5, 0, Math.PI * 2); ctx.fill();
 
-      // Orbiting synthesis orbs
-      const ox1 = cx + Math.cos(time * 3) * 20;
-      const ox2 = cx - Math.cos(time * 3) * 20;
-      ctx.fillStyle = '#ffe66b';
-      ctx.beginPath(); ctx.arc(ox1, y + 18, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#6ef2ff';
-      ctx.beginPath(); ctx.arc(ox2, y + 18, 4.5, 0, Math.PI * 2); ctx.fill();
-
-    } else if (f.kind === 'arena') {
-      // Crimson-and-Gold Monster Colosseum Gate
-      ctx.fillStyle = '#e0cfa9';
-      ctx.strokeStyle = '#6e4e2a';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.roundRect(x + 6, y + 16, w - 12, h - 22, 8); ctx.fill(); ctx.stroke();
-
-      // Battlements & crimson banner roof
-      ctx.fillStyle = '#bf2844';
-      ctx.fillRect(x + 4, y + 10, w - 8, 18);
-      ctx.strokeRect(x + 4, y + 10, w - 8, 18);
-      // Golden trophy crest
+      // Golden King Crown atop the Slime Dome!
       ctx.fillStyle = '#ffd94a';
-      ctx.beginPath(); ctx.arc(cx, y + 19, 8, 0, Math.PI * 2); ctx.fill();
-      // Grand arched entrance
-      ctx.fillStyle = '#291018';
-      ctx.beginPath(); ctx.roundRect(cx - 16, y + 42, 32, h - 48, [16, 16, 0, 0]); ctx.fill();
-      ctx.strokeStyle = '#ffd94a'; ctx.lineWidth = 2.2; ctx.stroke();
-
-    } else if (f.kind === 'shop') {
-      // Cozy Timber Item & Meat Shop with Striped Awning
-      ctx.fillStyle = '#c48d52';
-      ctx.strokeStyle = '#5c3614';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.roundRect(x + 8, y + 26, w - 16, h - 32, 5); ctx.fill(); ctx.stroke();
-
-      // Striped red & cream awning
-      for (let i = 0; i < 6; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#d94136' : '#fff5e0';
-        ctx.fillRect(x + 5 + i * ((w - 10) / 6), y + 12, (w - 10) / 6, 18);
-      }
-      ctx.strokeStyle = '#6b2218';
-      ctx.strokeRect(x + 5, y + 12, w - 10, 18);
-      // Door & warm glowing window
-      ctx.fillStyle = '#6e3d1a';
-      ctx.fillRect(cx - 18, y + 46, 18, h - 52);
-      ctx.fillStyle = '#ffe994';
-      ctx.fillRect(cx + 6, y + 44, 18, 16);
-      ctx.strokeStyle = '#5c3614'; ctx.strokeRect(cx + 6, y + 44, 18, 16);
-
-    } else if (f.kind === 'ranch') {
-      // Warm Monster Ranch Barn + White Fence
-      ctx.fillStyle = '#4ba84a';
-      ctx.beginPath(); ctx.roundRect(x + 4, y + 4, w - 8, h - 8, 8); ctx.fill();
-      // Red barn roof
-      ctx.fillStyle = '#b8402e';
-      ctx.strokeStyle = '#4d1912';
+      ctx.strokeStyle = '#7a4d08';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(x + 8, y + 36); ctx.lineTo(cx, y + 8); ctx.lineTo(x + w - 8, y + 36); ctx.closePath();
+      ctx.moveTo(cx - 20, y + 20);
+      ctx.lineTo(cx - 24, y - 2);
+      ctx.lineTo(cx - 9, y + 9);
+      ctx.lineTo(cx, y - 8);
+      ctx.lineTo(cx + 9, y + 9);
+      ctx.lineTo(cx + 24, y - 2);
+      ctx.lineTo(cx + 20, y + 20);
+      ctx.closePath();
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#e8d7b5';
-      ctx.fillRect(x + 14, y + 36, w - 28, h - 46);
-      ctx.strokeRect(x + 14, y + 36, w - 28, h - 46);
-      // Cute white paddock fence in front
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3;
+      ctx.fillStyle = '#ff2e55';
+      ctx.beginPath(); ctx.arc(cx, y + 10, 4, 0, Math.PI * 2); ctx.fill();
+
+      // Cheerful Big Slime Eyes
+      [-16, 16].forEach(ex => {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0f284d';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx + ex, y + 52, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#121824';
+        ctx.beginPath(); ctx.arc(cx + ex * 0.96, y + 53, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(cx + ex - 2.2, y + 50, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // WIDE SMILING MOUTH = GRAND ARENA ENTRANCE!!
+      // Red smile lip frame
+      ctx.fillStyle = '#d92648';
+      ctx.strokeStyle = '#5e0c1e';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(x + 8, y + h - 10); ctx.lineTo(x + w - 8, y + h - 10);
+      ctx.moveTo(cx - 25, y + 66);
+      ctx.quadraticCurveTo(cx, y + 61, cx + 25, y + 66);
+      ctx.lineTo(cx + 23, y + h - 4);
+      ctx.lineTo(cx - 23, y + h - 4);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Dark cozy arena tunnel inside the mouth + warm golden inner glow
+      const mg = ctx.createRadialGradient(cx, y + 84, 3, cx, y + 84, 24);
+      mg.addColorStop(0, '#5c2a18');
+      mg.addColorStop(1, '#180a10');
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.roundRect(cx - 18, y + 69, 36, h - 73, [14, 14, 0, 0]);
+      ctx.fill();
+
+      // Royal Red Carpet rolling right out of the Slime's mouth!
+      ctx.fillStyle = '#ff385c';
+      ctx.fillRect(cx - 11, y + 84, 22, 18);
+      ctx.fillStyle = '#ffd94a';
+      ctx.fillRect(cx - 11, y + 84, 2.5, 18);
+      ctx.fillRect(cx + 8.5, y + 84, 2.5, 18);
+
+    } else if (f.kind === 'synthesis') {
+      // ---- 星降りの配合のほこら（モンスターエッグ聖堂！） ----
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.beginPath(); ctx.ellipse(cx, y + h - 4, w * 0.48, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Marble temple steps & base
+      ctx.fillStyle = '#e8e4f5';
+      ctx.strokeStyle = '#4a3a75';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(x + 4, y + h - 16, w - 8, 14, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x + 9, y + 36, w - 18, h - 50, 5); ctx.fill(); ctx.stroke();
+
+      // 4 Ivory Classical Temple Pillars
+      [x + 13, x + 28, x + w - 34, x + w - 19].forEach(px => {
+        ctx.fillStyle = '#f8f6ff';
+        ctx.fillRect(px, y + 38, 7, h - 52);
+        ctx.strokeStyle = '#6c5a9e'; ctx.lineWidth = 1.4;
+        ctx.strokeRect(px, y + 38, 7, h - 52);
+      });
+
+      // Royal Purple-Gold Stepped Dome Roof
+      const dg = ctx.createLinearGradient(x, y + 12, x, y + 42);
+      dg.addColorStop(0, '#c084ff');
+      dg.addColorStop(0.55, '#6c34c4');
+      dg.addColorStop(1, '#3b1878');
+      ctx.fillStyle = dg;
+      ctx.strokeStyle = '#ffd94a';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x + 4, y + 38);
+      ctx.quadraticCurveTo(cx, y + 6, x + w - 4, y + 38);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Iconic Giant Spotted Monster Egg floating on the Shrine Roof!
+      const eggBob = Math.sin(time * 3.5) * 2.5;
+      const eg = ctx.createRadialGradient(cx - 4, y + 8 + eggBob, 2, cx, y + 12 + eggBob, 18);
+      eg.addColorStop(0, '#ffffff');
+      eg.addColorStop(0.7, '#fff2c2');
+      eg.addColorStop(1, '#d9b562');
+      ctx.fillStyle = eg;
+      ctx.strokeStyle = '#6e4e10';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, y + 12 + eggBob, 13, 16, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Cute DQ egg spots
+      ctx.fillStyle = '#4db8ff';
+      ctx.beginPath(); ctx.arc(cx - 5, y + 10 + eggBob, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff6b9d';
+      ctx.beginPath(); ctx.arc(cx + 5, y + 16 + eggBob, 2.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#52e87a';
+      ctx.beginPath(); ctx.arc(cx + 3, y + 5 + eggBob, 2.2, 0, Math.PI * 2); ctx.fill();
+
+      // Orbiting Parent-Fusion Magic Orbs
+      const ox1 = cx + Math.cos(time * 3.2) * 28;
+      const oy1 = y + 14 + Math.sin(time * 3.2) * 7;
+      const ox2 = cx - Math.cos(time * 3.2) * 28;
+      const oy2 = y + 14 - Math.sin(time * 3.2) * 7;
+      ctx.fillStyle = '#ffe66b'; ctx.beginPath(); ctx.arc(ox1, oy1, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#6ef2ff'; ctx.beginPath(); ctx.arc(ox2, oy2, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Glowing Mystical Portal Door
+      const pg = ctx.createRadialGradient(cx, y + 66, 2, cx, y + 66, 20);
+      pg.addColorStop(0, '#8ef7ff');
+      pg.addColorStop(0.55, '#3b2482');
+      pg.addColorStop(1, '#1a0c3d');
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.roundRect(cx - 14, y + 48, 28, h - 62, [14, 14, 0, 0]); ctx.fill();
+      ctx.strokeStyle = '#ffd94a'; ctx.lineWidth = 2; ctx.stroke();
+
+    } else if (f.kind === 'heal') {
+      // ---- ドラクエ教会風・女神像の回復の泉 ----
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 12, w * 0.48, h * 0.36, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Carved Marble Fountain Basin
+      ctx.fillStyle = '#e6eef7';
+      ctx.strokeStyle = '#4c6582';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 8, w * 0.45, h * 0.35, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Sparkling Turquoise Healing Water
+      const wg = ctx.createRadialGradient(cx, cy + 6, 4, cx, cy + 6, w * 0.38);
+      wg.addColorStop(0, '#c2fbff');
+      wg.addColorStop(0.55, '#2ec2f7');
+      wg.addColorStop(1, '#1264a8');
+      ctx.fillStyle = wg;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 8, w * 0.37, h * 0.27, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Dual animated water ripples
+      [0, 11].forEach(off => {
+        const r = 10 + ((time * 16 + off) % 22);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 1 - (r - 10) / 22)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(cx, cy + 8, r, r * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      // Miniature DQ Goddess Statue (Wings, Praying Robe & Golden Halo!)
+      // Wings
+      ctx.fillStyle = '#f5faff';
+      ctx.strokeStyle = '#6c8ab0';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy - 4); ctx.quadraticCurveTo(cx - 24, cy - 22, cx - 18, cy + 2); ctx.closePath();
+      ctx.moveTo(cx + 4, cy - 4); ctx.quadraticCurveTo(cx + 24, cy - 22, cx + 18, cy + 2); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Pedestal & Robe
+      ctx.fillStyle = '#eef4fc';
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 10); ctx.lineTo(cx + 8, cy - 10); ctx.lineTo(cx + 12, cy + 12); ctx.lineTo(cx - 12, cy + 12); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Head
+      ctx.beginPath(); ctx.arc(cx, cy - 16, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Glowing Golden Halo
+      ctx.strokeStyle = '#ffe066';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(cx, cy - 26, 9, 3.2, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Rising healing sparkles
+      for (let i = 0; i < 3; i++) {
+        const py = cy + 6 - ((time * 22 + i * 14) % 34);
+        const px = cx + Math.sin(time * 3 + i * 2.1) * 18;
+        ctx.fillStyle = '#a6ffda';
+        ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+
+    } else if (f.kind === 'shop') {
+      // ---- ドラクエ風・赤瓦の道具＆にく屋さん（骨付きにく看板つき！） ----
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.beginPath(); ctx.ellipse(cx, y + h - 4, w * 0.48, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Cozy Stone Chimney + Drifting Smoke Puffs!
+      ctx.fillStyle = '#8b8378';
+      ctx.strokeStyle = '#3d3730';
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(x + w - 26, y + 2, 13, 24);
+      ctx.strokeRect(x + w - 26, y + 2, 13, 24);
+      for (let i = 0; i < 2; i++) {
+        const sm = (time * 14 + i * 10) % 20;
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.55 - sm / 38})`;
+        ctx.beginPath(); ctx.arc(x + w - 19 + Math.sin(time * 2 + i) * 3, y - 2 - sm, 4 + sm * 0.15, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Cream & Half-Timbered Medieval Cottage Body
+      ctx.fillStyle = '#f5e6c8';
+      ctx.strokeStyle = '#5c3414';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(x + 9, y + 36, w - 18, h - 42, 4); ctx.fill(); ctx.stroke();
+      // Wooden timber cross-beams
+      ctx.strokeStyle = '#78441c'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x + 11, y + 48); ctx.lineTo(x + w - 11, y + 48);
+      ctx.moveTo(cx, y + 38); ctx.lineTo(cx, y + h - 8);
       ctx.stroke();
+
+      // Steep DQ Terracotta-Red Scalloped Roof!
+      const rg = ctx.createLinearGradient(x, y + 6, x, y + 44);
+      rg.addColorStop(0, '#f05a42');
+      rg.addColorStop(1, '#a8271b');
+      ctx.fillStyle = rg;
+      ctx.strokeStyle = '#54120c';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x + 2, y + 42);
+      ctx.lineTo(x + 16, y + 10);
+      ctx.lineTo(x + w - 16, y + 10);
+      ctx.lineTo(x + w - 2, y + 42);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Roof tile scallop ridges
+      ctx.strokeStyle = 'rgba(255,220,180,0.38)'; ctx.lineWidth = 1.5;
+      for (let rx = x + 16; rx < x + w - 14; rx += 14) {
+        ctx.beginPath(); ctx.moveTo(rx, y + 14); ctx.lineTo(rx - 4, y + 40); ctx.stroke();
+      }
+
+      // Arched Wooden Shop Door + Warm Glowing Window
+      ctx.fillStyle = '#6e3a16'; ctx.strokeStyle = '#3b1d08'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x + 18, y + 58, 22, h - 64, [10, 10, 0, 0]); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffd94a'; ctx.beginPath(); ctx.arc(x + 35, y + 76, 2.2, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#ffe994'; ctx.strokeStyle = '#5c3414'; ctx.lineWidth = 2;
+      ctx.fillRect(cx + 8, y + 58, 24, 20); ctx.strokeRect(cx + 8, y + 58, 24, 20);
+      ctx.beginPath(); ctx.moveTo(cx + 20, y + 58); ctx.lineTo(cx + 20, y + 78); ctx.moveTo(cx + 8, y + 68); ctx.lineTo(cx + 32, y + 68); ctx.stroke();
+
+      // Swinging DQ Hanging Signboard with Cute Bone-in Meat!
+      const swing = Math.sin(time * 2.5) * 0.08;
+      ctx.save();
+      ctx.translate(x + 9, y + 50);
+      ctx.rotate(swing);
+      ctx.fillStyle = '#fff3d1'; ctx.strokeStyle = '#5c3414'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-14, 0, 22, 20, 4); ctx.fill(); ctx.stroke();
+      // Mini Meat icon on sign
+      ctx.fillStyle = '#e85d3c';
+      ctx.beginPath(); ctx.ellipse(-3, 10, 7, 5, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-11, 9, 4, 2.5); ctx.fillRect(2, 9, 4, 2.5);
+      ctx.restore();
+
+    } else if (f.kind === 'ranch') {
+      // ---- モンスター牧場（スライム風見鶏の赤い納屋＆放牧ミニスライム！） ----
+      // Lush fenced meadow patch
+      ctx.fillStyle = '#47a846';
+      ctx.strokeStyle = '#256129';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x + 2, y + 26, w - 4, h - 30, 10); ctx.fill(); ctx.stroke();
+
+      // Cozy Gambrel Barn at top half
+      ctx.fillStyle = '#e8d7b5'; ctx.strokeStyle = '#5c3614'; ctx.lineWidth = 2;
+      ctx.fillRect(x + 14, y + 32, w - 28, 34); ctx.strokeRect(x + 14, y + 32, w - 28, 34);
+      // Red Barn Roof
+      ctx.fillStyle = '#c9382b'; ctx.strokeStyle = '#54120c'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y + 36);
+      ctx.lineTo(x + 22, y + 14);
+      ctx.lineTo(cx, y + 4);
+      ctx.lineTo(x + w - 22, y + 14);
+      ctx.lineTo(x + w - 6, y + 36);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Golden Mini-Slime Weathervane on Barn Peak!
+      ctx.fillStyle = '#ffd94a'; ctx.strokeStyle = '#7a4d08'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx, y - 8);
+      ctx.quadraticCurveTo(cx + 8, y, cx + 6, y + 5);
+      ctx.quadraticCurveTo(cx, y + 7, cx - 6, y + 5);
+      ctx.quadraticCurveTo(cx - 8, y, cx, y - 8);
+      ctx.fill(); ctx.stroke();
+
+      // Barn Double Doors with X-braces
+      ctx.fillStyle = '#854a22'; ctx.strokeStyle = '#3d1e0a'; ctx.lineWidth = 1.8;
+      ctx.fillRect(cx - 14, y + 42, 28, 24); ctx.strokeRect(cx - 14, y + 42, 28, 24);
+      ctx.beginPath(); ctx.moveTo(cx - 14, y + 42); ctx.lineTo(cx + 14, y + 66); ctx.moveTo(cx + 14, y + 42); ctx.lineTo(cx - 14, y + 66); ctx.stroke();
+
+      // TWO ADORABLE ANIMATED MINI-SLIMES PLAYING IN THE PASTURE!!
+      const hop1 = Math.abs(Math.sin(time * 5.2)) * 5;
+      const hop2 = Math.abs(Math.sin(time * 4.4 + 1.8)) * 5;
+      const drawMiniSlime = (sx, sy, col, dark) => {
+        ctx.fillStyle = col; ctx.strokeStyle = dark; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 9);
+        ctx.bezierCurveTo(sx + 4, sy - 3, sx + 10, sy, sx + 9, sy + 6);
+        ctx.quadraticCurveTo(sx, sy + 9, sx - 9, sy + 6);
+        ctx.bezierCurveTo(sx - 10, sy, sx - 4, sy - 3, sx, sy - 9);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx - 3, sy + 1, 2, 0, Math.PI * 2); ctx.arc(sx + 3, sy + 1, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(sx - 3, sy + 1, 0.9, 0, Math.PI * 2); ctx.arc(sx + 3, sy + 1, 0.9, 0, Math.PI * 2); ctx.fill();
+      };
+      drawMiniSlime(cx - 20, y + 78 - hop1, '#47b8ff', '#13447a');
+      drawMiniSlime(cx + 20, y + 78 - hop2, '#ff9447', '#7a340e');
+
+      // White Wooden Paddock Fence along bottom
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x + 6, y + h - 14); ctx.lineTo(x + w - 6, y + h - 14);
+      ctx.moveTo(x + 6, y + h - 7); ctx.lineTo(x + w - 6, y + h - 7);
+      ctx.stroke();
+      ctx.fillStyle = '#f5f8ff'; ctx.strokeStyle = '#8aa0ba'; ctx.lineWidth = 1.2;
+      for (let px = x + 8; px <= x + w - 10; px += 20) {
+        ctx.fillRect(px, y + h - 20, 5, 16);
+        ctx.strokeRect(px, y + h - 20, 5, 16);
+      }
     }
 
-    drawPillLabel(ctx, cx, y - 6, `${f.icon} ${f.label}`, '#ffe680', 'rgba(10, 18, 38, 0.92)');
+    drawPillLabel(ctx, cx, y - 14, `${f.icon} ${f.label}`, '#ffe680', 'rgba(10, 18, 38, 0.92)');
     ctx.restore();
   }
 
